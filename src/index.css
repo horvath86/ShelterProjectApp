@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+.TextInput {
+  @apply outline-none border border-amber-400 focus:border-amber-600 rounded-md pl-2;
+}
