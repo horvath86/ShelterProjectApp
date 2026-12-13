@@ -44,10 +44,10 @@ export const petsApi = {
     const response = await agent.delete(`/pets/${id}`)
     return response.data
   },
-  uploadPhoto: async (id: string, file: File) => {
+  uploadPhoto: async (petId: string, file: File) => {
     const formData = new FormData()
     formData.append("file", file)
-    const response = await agent.post<string>(`/pets/${id}/photo`, formData, {
+    const response = await agent.post(`/pets/${petId}/photo`, formData, {
       headers: { "Content-Type": "multipart/form-data" },
     })
     return response.data
