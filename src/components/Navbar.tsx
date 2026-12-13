@@ -30,9 +30,14 @@ const Navbar = () => {
           Browse Pets
         </Link>
         {currentUser?.role === "Shelter" && (
-          <Link to="/pets/new" className="hover:text-amber-100 text-xl">
-            + Add Pet
-          </Link>
+          <>
+            <Link to="/pets/new" className="hover:text-amber-100 text-xl">
+              + Add Pet
+            </Link>
+            <Link to="/shelter/applications" className="hover:text-amber-100 text-xl">
+              Applications
+            </Link>
+          </>
         )}
         {currentUser?.role === "Adopter" && (
           <Link to="/my-applications" className="hover:text-amber-100 text-xl">

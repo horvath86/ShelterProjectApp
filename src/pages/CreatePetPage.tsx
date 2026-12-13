@@ -6,9 +6,10 @@ import type { PetDto } from "../types/PetDto"
 
 const CreatePetPage = () => {
   const genderArray = ["Male", "Female"]
+  const speciesArray = ["Dog", "Cat"]
 
   const [name, setName] = useState("")
-  const [species, setSpecies] = useState("")
+  const [species, setSpecies] = useState("Dog")
   const [breed, setBreed] = useState("")
   const [ageInMonths, setAgeInMonths] = useState<number>(0)
   const [gender, setGender] = useState("Male")
@@ -65,14 +66,16 @@ const CreatePetPage = () => {
           onChange={(e) => setName(e.target.value)}
           className="TextInput"
         />
-        <input
-          required
-          type="text"
-          placeholder="Enter species"
-          value={species}
-          onChange={(e) => setSpecies(e.target.value)}
-          className="TextInput"
-        />
+        <div className="flex border border-amber-400 focus-within:border-amber-600 rounded-md px-2 py-1">
+          <label className="text-gray-500 pl-2">Species: </label>
+          <select value={species} onChange={(e) => setSpecies(e.target.value)} className="outline-none w-full">
+            {speciesArray.map((s) => (
+              <option value={s} key={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+        </div>
         <input
           required
           type="text"
